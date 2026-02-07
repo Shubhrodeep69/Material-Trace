@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaterialTrace - Sustainable Material Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>MaterialTrace</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#analyzer">Analyzer</a></li>
+                <li><a href="#alternatives">Alternatives</a></li>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+            <div class="theme-toggle">
+                <i class="fas fa-moon" id="theme-icon"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="animate__animated animate__fadeInDown">Sustainable Material Analysis with <span class="ai-text">AI Intelligence</span></h1>
+            <p class="subtitle">Analyze carbon footprint, water usage, and recyclability. Get AI-powered green alternatives within your budget.</p>
+            <div class="cta-buttons">
+                <button class="btn-primary" onclick="scrollToAnalyzer()">
+                    <i class="fas fa-calculator"></i> Start Analysis
+                </button>
+                <button class="btn-secondary" onclick="loadExample()">
+                    <i class="fas fa-vial"></i> Try Example
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <i class="fas fa-cloud"></i>
+                    <span class="stat-value" data-count="15000">0</span>
+                    <span class="stat-label">kg CO₂ Saved</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-tint"></i>
+                    <span class="stat-value" data-count="850000">0</span>
+                    <span class="stat-label">Liters Water Saved</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-recycle"></i>
+                    <span class="stat-value" data-count="92">0</span>
+                    <span class="stat-label">% Recyclability</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-cards">
+                <div class="card floating-card-1">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Sustainability Score</h4>
+                    <div class="score-circle" data-score="85">85</div>
+                </div>
+                <div class="card floating-card-2">
+                    <i class="fas fa-rupee-sign"></i>
+                    <h4>Cost Analysis</h4>
+                    <p>Budget Optimized</p>
+                </div>
+                <div class="card floating-card-3">
+                    <i class="fas fa-robot"></i>
+                    <h4>AI-Powered</h4>
+                    <p>Smart Suggestions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Material Analyzer Section -->
+    <section class="analyzer-section" id="analyzer">
+        <div class="container">
+            <h2 class="section-title">Material Analysis</h2>
+            <p class="section-subtitle">Enter your product details and materials to analyze environmental impact</p>
+            
+            <div class="analyzer-container">
+                <div class="input-section">
+                    <div class="form-group">
+                        <label for="productName">
+                            <i class="fas fa-box"></i> Product Name
+                        </label>
+                        <input type="text" id="productName" placeholder="e.g., Shopping Bags, Furniture, Packaging" value="Shopping Bags">
+                    </div>
+                    
+                    <div class="budget-input">
+                        <label for="budget">
+                            <i class="fas fa-rupee-sign"></i> Budget (₹)
+                        </label>
+                        <div class="budget-slider-container">
+                            <input type="range" id="budgetSlider" min="1000" max="1000000" value="1200000" step="1000">
+                            <div class="budget-display">
+                                <span id="budgetValue">₹12,00,000</span>
+                                <input type="number" id="budgetInput" value="1200000" min="1000" max="10000000">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="materials-input">
+                        <h3><i class="fas fa-layer-group"></i> Materials Used</h3>
+                        <div class="materials-list" id="materialsList">
+                            <!-- Material rows will be added here dynamically -->
+                        </div>
+                        <button class="btn-add-material" onclick="addMaterialRow()">
+                            <i class="fas fa-plus"></i> Add Another Material
+                        </button>
+                        
+                        <div class="quick-presets">
+                            <h4>Quick Presets:</h4>
+                            <div class="preset-buttons">
+                                <button class="preset-btn" onclick="loadPreset('plasticBag')">
+                                    <i class="fas fa-shopping-bag"></i> Plastic Bags (10 tons)
+                                </button>
+                                <button class="preset-btn" onclick="loadPreset('furniture')">
+                                    <i class="fas fa-couch"></i> Wooden Furniture
+                                </button>
+                                <button class="preset-btn" onclick="loadPreset('clothing')">
+                                    <i class="fas fa-tshirt"></i> Cotton Clothing
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-analyze" onclick="analyzeMaterials()">
+                        <i class="fas fa-brain"></i> Analyze with AI
+                    </button>
+                </div>
+                
+                <div class="results-section">
+                    <div class="loading-screen" id="loadingScreen">
+                        <div class="ai-thinking">
+                            <div class="ai-brain">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h3>AI is analyzing...</h3>
+                            <p>Calculating carbon footprint, water usage, and sustainability score</p>
+                            <div class="loading-dots">
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="results-container" id="resultsContainer">
+                        <h3><i class="fas fa-chart-bar"></i> Analysis Results</h3>
+                        
+                        <div class="impact-metrics">
+                            <div class="metric-card carbon">
+                                <div class="metric-icon">
+                                    <i class="fas fa-cloud"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <h4>Carbon Footprint</h4>
+                                    <div class="metric-value" id="carbonValue">0 kg CO₂</div>
+                                    <div class="metric-trend">
+                                        <i class="fas fa-arrow-up trend-up"></i>
+                                        <span>High Impact</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="metric-card water">
+                                <div class="metric-icon">
+                                    <i class="fas fa-tint"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <h4>Water Usage</h4>
+                                    <div class="metric-value" id="waterValue">0 liters</div>
+                                    <div class="metric-trend">
+                                        <i class="fas fa-arrow-down trend-down"></i>
+                                        <span>Efficient</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="metric-card recycle">
+                                <div class="metric-icon">
+                                    <i class="fas fa-recycle"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <h4>Recyclability</h4>
+                                    <div class="metric-value" id="recycleValue">0%</div>
+                                    <div class="circular-progress">
+                                        <svg width="60" height="60">
+                                            <circle class="progress-bg" cx="30" cy="30" r="25"></circle>
+                                            <circle class="progress-bar" cx="30" cy="30" r="25"></circle>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="metric-card sustainability">
+                                <div class="metric-icon">
+                                    <i class="fas fa-leaf"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <h4>Sustainability Score</h4>
+                                    <div class="metric-value" id="sustainabilityValue">0/10</div>
+                                    <div class="score-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="cost-summary">
+                            <h4><i class="fas fa-rupee-sign"></i> Cost Summary</h4>
+                            <div class="cost-details">
+                                <div class="cost-item">
+                                    <span>Material Cost</span>
+                                    <span id="materialCost">₹0</span>
+                                </div>
+                                <div class="cost-item">
+                                    <span>Environmental Cost</span>
+                                    <span id="envCost">₹0</span>
+                                </div>
+                                <div class="cost-total">
+                                    <span>Total Estimated Cost</span>
+                                    <span id="totalCost">₹0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Alternatives Section -->
+    <section class="alternatives-section" id="alternatives">
+        <div class="container">
+            <h2 class="section-title">AI-Powered Green Alternatives</h2>
+            <p class="section-subtitle">Smart suggestions for sustainable materials within your budget</p>
+            
+            <div class="alternatives-container">
+                <div class="ai-recommendation">
+                    <div class="ai-header">
+                        <i class="fas fa-robot"></i>
+                        <h3>AI Recommendation Engine</h3>
+                        <span class="ai-badge">Powered by ML</span>
+                    </div>
+                    
+                    <div class="recommendation-filters">
+                        <div class="filter-group">
+                            <label>Priority:</label>
+                            <select id="priorityFilter">
+                                <option value="sustainability">Highest Sustainability</option>
+                                <option value="cost">Lowest Cost</option>
+                                <option value="balanced">Balanced Approach</option>
+                                <option value="carbon">Carbon Reduction</option>
+                                <option value="water">Water Conservation</option>
+                            </select>
+                        </div>
+                        <button class="btn-refresh" onclick="generateAlternatives()">
+                            <i class="fas fa-sync-alt"></i> Regenerate
+                        </button>
+                    </div>
+                    
+                    <div class="alternatives-grid" id="alternativesGrid">
+                        <!-- Alternative cards will be inserted here -->
+                    </div>
+                    
+                    <div class="ai-insights">
+                        <div class="insight-header">
+                            <i class="fas fa-lightbulb"></i>
+                            <h4>AI Insights</h4>
+                        </div>
+                        <div class="insight-content" id="aiInsights">
+                            <!-- AI insights will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard-section" id="dashboard">
+        <div class="container">
+            <h2 class="section-title">Sustainability Dashboard</h2>
+            
+            <div class="dashboard-grid">
+                <div class="dashboard-card chart-card">
+                    <h4><i class="fas fa-chart-line"></i> Environmental Impact Over Time</h4>
+                    <canvas id="impactChart"></canvas>
+                </div>
+                
+                <div class="dashboard-card comparison-card">
+                    <h4><i class="fas fa-balance-scale"></i> Material Comparison</h4>
+                    <div class="comparison-chart" id="comparisonChart">
+                        <!-- Comparison bars will be inserted here -->
+                    </div>
+                </div>
+                
+                <div class="dashboard-card savings-card">
+                    <h4><i class="fas fa-piggy-bank"></i> Potential Savings</h4>
+                    <div class="savings-list" id="savingsList">
+                        <!-- Savings items will be inserted here -->
+                    </div>
+                </div>
+                
+                <div class="dashboard-card impact-card">
+                    <h4><i class="fas fa-globe-asia"></i> Environmental Impact</h4>
+                    <div class="impact-visual">
+                        <div class="earth-container">
+                            <div class="earth"></div>
+                            <div class="impact-rings">
+                                <div class="ring carbon-ring"></div>
+                                <div class="ring water-ring"></div>
+                                <div class="ring recycle-ring"></div>
+                            </div>
+                        </div>
+                        <div class="impact-stats">
+                            <div class="impact-stat">
+                                <span class="impact-label">Carbon Reduced</span>
+                                <span class="impact-value" id="carbonReduced">0 kg</span>
+                            </div>
+                            <div class="impact-stat">
+                                <span class="impact-label">Water Saved</span>
+                                <span class="impact-value" id="waterSaved">0 L</span>
+                            </div>
+                            <div class="impact-stat">
+                                <span class="impact-label">Waste Reduced</span>
+                                <span class="impact-value" id="wasteReduced">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <h2 class="section-title">How MaterialTrace AI Works</h2>
+            
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h4>Material Analysis</h4>
+                    <p>Our AI analyzes the carbon footprint, water usage, and recyclability of your materials</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h4>AI Processing</h4>
+                    <p>Machine learning algorithms find patterns and suggest optimal alternatives</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h4>Sustainability Scoring</h4>
+                    <p>Each material gets a sustainability score based on multiple environmental factors</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <h4>Cost Optimization</h4>
+                    <p>AI ensures alternatives are within your budget while maximizing environmental benefits</p>
+                </div>
+            </div>
+            
+            <div class="tech-stack">
+                <h3>Powered By</h3>
+                <div class="tech-icons">
+                    <div class="tech-icon">
+                        <i class="fas fa-robot"></i>
+                        <span>AI/ML</span>
+                    </div>
+                    <div class="tech-icon">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Data Analytics</span>
+                    </div>
+                    <div class="tech-icon">
+                        <i class="fas fa-database"></i>
+                        <span>Material Database</span>
+                    </div>
+                    <div class="tech-icon">
+                        <i class="fas fa-cloud"></i>
+                        <span>Cloud Computing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>MaterialTrace</span>
+                    </div>
+                    <p>Making sustainable choices smarter with AI</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#analyzer">Analyzer</a></li>
+                        <li><a href="#alternatives">Alternatives</a></li>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> contact@materialtrace.ai</p>
+                    <p><i class="fas fa-phone"></i> +91 9876543210</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Mumbai, India</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 MaterialTrace. All rights reserved.</p>
+                <p class="ai-note">This website uses AI for material analysis and suggestions</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
